@@ -1,11 +1,11 @@
 package com.ruoyi.framework.web.domain.server;
 
 /**
- * 系统文件相关信息
- * 
+ * 服务器磁盘/文件系统相关信息（与 system 模块 SysFile 区分，避免 MyBatis 别名冲突）
+ *
  * @author ruoyi
  */
-public class SysFile
+public class ServerFile
 {
     /**
      * 盘符路径

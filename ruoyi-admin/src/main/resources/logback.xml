@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
     <!-- 日志存放路径 -->
-	<property name="log.path" value="/home/ruoyi/logs" />
+	<property name="log.path" value="./logs" />
     <!-- 日志输出格式 -->
 	<property name="log.pattern" value="%d{HH:mm:ss.SSS} [%thread] %-5level %logger{20} - [%method,%line] - %msg%n" />
 
@@ -56,6 +56,23 @@
             <onMismatch>DENY</onMismatch>
         </filter>
     </appender>
+
+	<!-- DEBUG 日志（含 SQL）输出到文件，file_info 只收 INFO 所以 SQL 之前进不来 -->
+	<appender name="file_debug" class="ch.qos.logback.core.rolling.RollingFileAppender">
+	    <file>${log.path}/sys-debug.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<fileNamePattern>${log.path}/sys-debug.%d{yyyy-MM-dd}.log</fileNamePattern>
+			<maxHistory>60</maxHistory>
+		</rollingPolicy>
+		<encoder>
+			<pattern>${log.pattern}</pattern>
+		</encoder>
+		<filter class="ch.qos.logback.classic.filter.LevelFilter">
+			<level>DEBUG</level>
+			<onMatch>ACCEPT</onMatch>
+			<onMismatch>DENY</onMismatch>
+		</filter>
+	</appender>
 	
 	<!-- 用户访问日志输出  -->
     <appender name="sys-user" class="ch.qos.logback.core.rolling.RollingFileAppender">
@@ -73,18 +90,21 @@
 	
 	<!-- 系统模块日志级别控制  -->
 	<logger name="com.ruoyi" level="info" />
+	<!-- MyBatis Mapper SQL 日志（DEBUG 级别才输出 SQL，按模块加路径即可） -->
+	<logger name="com.ruoyi.system.mapper" level="debug" />
+	<logger name="com.ruoyi.quartz.mapper" level="debug" />
+	<!-- 其他业务模块按包名追加，例如： -->
+	<!-- <logger name="com.ruoyi.xxx.mapper" level="debug" /> -->
 	<!-- Spring日志级别控制  -->
 	<logger name="org.springframework" level="warn" />
 
+	<!-- 控制台 + 各级别文件：console / sys-info(INFO) / sys-error(ERROR) / sys-debug(DEBUG，含 SQL) -->
 	<root level="info">
 		<appender-ref ref="console" />
+		<appender-ref ref="file_info" />
+		<appender-ref ref="file_error" />
+		<appender-ref ref="file_debug" />
 	</root>
-	
-	<!--系统操作日志-->
-    <root level="info">
-        <appender-ref ref="file_info" />
-        <appender-ref ref="file_error" />
-    </root>
 	
 	<!--系统用户操作日志-->
     <logger name="sys-user" level="info">

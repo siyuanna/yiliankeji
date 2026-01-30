@@ -10,7 +10,7 @@ import com.ruoyi.framework.web.domain.server.Cpu;
 import com.ruoyi.framework.web.domain.server.Jvm;
 import com.ruoyi.framework.web.domain.server.Mem;
 import com.ruoyi.framework.web.domain.server.Sys;
-import com.ruoyi.framework.web.domain.server.SysFile;
+import com.ruoyi.framework.web.domain.server.ServerFile;
 import oshi.SystemInfo;
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.CentralProcessor.TickType;
@@ -53,7 +53,7 @@ public class Server
     /**
      * 磁盘相关信息
      */
-    private List<SysFile> sysFiles = new LinkedList<SysFile>();
+    private List<ServerFile> sysFiles = new LinkedList<ServerFile>();
 
     public Cpu getCpu()
     {
@@ -95,12 +95,12 @@ public class Server
         this.sys = sys;
     }
 
-    public List<SysFile> getSysFiles()
+    public List<ServerFile> getSysFiles()
     {
         return sysFiles;
     }
 
-    public void setSysFiles(List<SysFile> sysFiles)
+    public void setSysFiles(List<ServerFile> sysFiles)
     {
         this.sysFiles = sysFiles;
     }
@@ -195,15 +195,15 @@ public class Server
             long free = fs.getUsableSpace();
             long total = fs.getTotalSpace();
             long used = total - free;
-            SysFile sysFile = new SysFile();
-            sysFile.setDirName(fs.getMount());
-            sysFile.setSysTypeName(fs.getType());
-            sysFile.setTypeName(fs.getName());
-            sysFile.setTotal(convertFileSize(total));
-            sysFile.setFree(convertFileSize(free));
-            sysFile.setUsed(convertFileSize(used));
-            sysFile.setUsage(Arith.mul(Arith.div(used, total, 4), 100));
-            sysFiles.add(sysFile);
+            ServerFile serverFile = new ServerFile();
+            serverFile.setDirName(fs.getMount());
+            serverFile.setSysTypeName(fs.getType());
+            serverFile.setTypeName(fs.getName());
+            serverFile.setTotal(convertFileSize(total));
+            serverFile.setFree(convertFileSize(free));
+            serverFile.setUsed(convertFileSize(used));
+            serverFile.setUsage(Arith.mul(Arith.div(used, total, 4), 100));
+            sysFiles.add(serverFile);
         }
     }
 
