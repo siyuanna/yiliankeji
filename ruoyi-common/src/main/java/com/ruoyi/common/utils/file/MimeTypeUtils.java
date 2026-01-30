@@ -38,6 +38,9 @@ public class MimeTypeUtils
             // pdf
             "pdf" };
 
+    /** APP 安装包等扩展名（可与 DEFAULT 合并使用） */
+    public static final String[] APP_EXTENSION = { "apk" };
+
     public static String getExtension(String prefix)
     {
         switch (prefix)

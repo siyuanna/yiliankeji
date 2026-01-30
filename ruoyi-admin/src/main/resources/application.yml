@@ -1,13 +1,13 @@
 # 项目相关配置
 ruoyi:
   # 名称
-  name: RuoYi
+  name: 危废物联网监管平台
   # 版本
-  version: 3.9.1
+  version: 1.0.0
   # 版权年份
   copyrightYear: 2026
   # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
-  profile: D:/ruoyi/uploadPath
+  profile: ./uploadPath
   # 获取ip地址开关
   addressEnabled: false
   # 验证码类型 math 数字计算 char 字符验证
@@ -57,9 +57,9 @@ spring:
   servlet:
     multipart:
       # 单个文件大小
-      max-file-size: 10MB
+      max-file-size: 100MB
       # 设置总上传的文件大小
-      max-request-size: 20MB
+      max-request-size: 200MB
   # 服务模块
   devtools:
     restart:
@@ -67,26 +67,21 @@ spring:
       enabled: true
   # redis 配置
   redis:
-    # 地址
-    host: 61.157.209.162
-    # 端口，默认为6379
+    host: localhost
     port: 6379
-    # 数据库索引
-    database: 0
-    # 密码
-    password: 816613
-    # 连接超时时间
-    timeout: 10s
+    database: 1
+    password:
+    timeout: 10s  # 连接超时（TCP建立），保持10s即可
     lettuce:
       pool:
-        # 连接池中的最小空闲连接
-        min-idle: 0
-        # 连接池中的最大空闲连接
-        max-idle: 8
-        # 连接池的最大数据库连接数
-        max-active: 8
-        # #连接池最大阻塞等待时间（使用负值表示没有限制）
-        max-wait: -1ms
+        min-idle: 5    # 最小空闲连接5个，预热连接池，避免新建连接耗时
+        max-idle: 20   # 最大空闲连接20个，适配并发
+        max-active: 50 # 最大活跃连接50个，支撑业务并发（可根据实际QPS调整，如100/200）
+        max-wait: 200ms # 获取连接的最大等待时间，超时快速失败，避免无限阻塞
+      shutdown-timeout: 100ms # 关闭时的超时时间，防止资源泄漏
+    # 新增：读写超时配置（关键，解决命令发送/响应超时）
+    client-type: lettuce
+    connect-timeout: 10s # 显式声明连接超时（与上面timeout一致，可选）
 
 # token配置
 token:
